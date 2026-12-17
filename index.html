@@ -121,6 +121,55 @@
             background: #fcfcfd;
         }
 
+        /* 原始化验单折叠换算面板 */
+        details.helper-box {
+            margin-bottom: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+            padding: 10px 14px;
+        }
+
+        details.helper-box summary {
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--blue-accent);
+            user-select: none;
+        }
+
+        .helper-inner {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .helper-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (max-width: 820px) {
+            .helper-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .helper-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .helper-msg {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
         .input-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -146,9 +195,9 @@
         }
 
         .field label {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             color: var(--text-main);
         }
 
@@ -160,20 +209,23 @@
         .unit-tag {
             color: var(--primary);
             font-weight: 600;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             margin-left: 4px;
         }
 
-        .field input {
+        .field input,
+        .field select {
             width: 100%;
-            padding: 10px 12px;
+            padding: 9px 11px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             background: #ffffff;
+            color: var(--text-main);
         }
 
-        .field input:focus {
+        .field input:focus,
+        .field select:focus {
             outline: none;
             border-color: var(--blue-accent);
             box-shadow: 0 0 0 3px rgba(40, 119, 184, 0.14);
@@ -214,19 +266,31 @@
 
         .action-row {
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
             gap: 10px;
             margin-top: 14px;
         }
 
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
         .btn {
-            padding: 10px 18px;
+            padding: 9px 16px;
             border-radius: 8px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
             border: 1px solid transparent;
+        }
+
+        .btn-sm {
+            padding: 7px 13px;
+            font-size: 0.82rem;
         }
 
         .btn-ghost {
@@ -237,6 +301,15 @@
 
         .btn-ghost:hover {
             background: #f8fafc;
+        }
+
+        .btn-accent {
+            background: var(--blue-accent);
+            color: #ffffff;
+        }
+
+        .btn-accent:hover {
+            background: #1f5f94;
         }
 
         .btn-main {
@@ -347,9 +420,8 @@
             color: var(--text-main);
         }
 
-        /* 三分位位置条 */
         .gauge-wrap {
-            margin: 6px 0 4px;
+            margin: 6px 0 8px;
             background: rgba(255, 255, 255, 0.9);
             border: 1px solid #e5e7eb;
             border-radius: 8px;
@@ -479,6 +551,18 @@
             width: fit-content;
         }
 
+        .tip-normal {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--green-bg);
+            color: var(--green-text);
+            border: 1px solid var(--green-border);
+            width: fit-content;
+        }
+
         .tip-range {
             display: inline-block;
             padding: 2px 8px;
@@ -513,43 +597,18 @@
         }
 
         .collapse-body {
-            margin-top: 12px;
+            margin-top: 10px;
             font-size: 0.85rem;
             color: var(--text-sub);
         }
 
-        .collapse-body h4 {
-            margin: 12px 0 6px;
-            font-size: 0.9rem;
-            color: var(--text-main);
-        }
-
         .collapse-body ul {
-            margin: 4px 0 8px;
+            margin: 4px 0 4px;
             padding-left: 20px;
         }
 
         .collapse-body li {
             margin-bottom: 4px;
-        }
-
-        pre.mono-block {
-            margin: 6px 0 0;
-            padding: 10px 12px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.78rem;
-            overflow-x: auto;
-            color: #0f172a;
-        }
-
-        .trace-content {
-            margin-top: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
         }
     </style>
 </head>
@@ -565,6 +624,62 @@
 
     <div class="input-panel">
         <div class="mod-title">七项模型特征输入</div>
+
+        <details class="helper-box" id="raw-helper">
+            <summary>没有现成的复合指数？点此展开“原始化验单自动换算器”（可选）</summary>
+            <div class="helper-inner">
+                <div class="helper-grid">
+                    <div class="field">
+                        <label for="raw-gender">性别</label>
+                        <select id="raw-gender">
+                            <option value="1">男</option>
+                            <option value="2">女</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="raw-age">年龄<span class="unit-tag">(岁)</span></label>
+                        <input type="number" id="raw-age" placeholder="如 70" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="raw-height">身高<span class="unit-tag">(cm 或 m)</span></label>
+                        <input type="number" id="raw-height" placeholder="如 168 或 1.68" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="raw-weight">体重<span class="unit-tag">(kg)</span></label>
+                        <input type="number" id="raw-weight" placeholder="如 66.0" step="0.1">
+                    </div>
+                    <div class="field">
+                        <label for="raw-alb">白蛋白 ALB<span class="unit-tag">(g/L)</span></label>
+                        <input type="number" id="raw-alb" placeholder="如 38.0" step="0.1">
+                    </div>
+                    <div class="field">
+                        <label for="raw-lym">淋巴细胞 LYM<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-lym" placeholder="如 1.50" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="raw-neu">中性粒细胞 NEU<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-neu" placeholder="如 5.20" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="raw-plt">血小板 PLT<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-plt" placeholder="如 260" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="raw-tg">甘油三酯 TG<span class="unit-tag">(mmol/L)</span></label>
+                        <input type="number" id="raw-tg" placeholder="如 1.20" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="raw-tc">总胆固醇 TC<span class="unit-tag">(mmol/L)</span></label>
+                        <input type="number" id="raw-tc" placeholder="如 4.30" step="0.01">
+                    </div>
+                </div>
+                <div class="helper-actions">
+                    <span class="helper-msg" id="helper-status">按建模数据口径自动换算（TCBI = TG×TC/BMI，血脂单位为 mmol/L）。</span>
+                    <button type="button" class="btn btn-sm btn-accent" onclick="calcFromRawLabs()">一键换算并填入下方</button>
+                </div>
+            </div>
+        </details>
+
         <div class="input-grid">
             <div class="field" id="field-gnri">
                 <label for="in-gnri">GNRI<span class="req-mark">*</span><span class="unit-tag">(老年营养风险指数)</span></label>
@@ -575,37 +690,37 @@
 
             <div class="field" id="field-conut">
                 <label for="in-conut">CONUT<span class="req-mark">*</span><span class="unit-tag">(控制营养状态评分，0–12分)</span></label>
-                <input type="number" id="in-conut" placeholder="例如：3（必填）" step="1" required>
+                <input type="number" id="in-conut" placeholder="例如：2（必填）" step="1" required>
                 <div class="field-err" id="err-conut">必填项：请输入有效数值</div>
                 <div class="field-extreme" id="ext-conut">数值提醒：CONUT 常规评分为 0–12 分，请核对录入值。</div>
             </div>
 
             <div class="field" id="field-pni">
                 <label for="in-pni">PNI<span class="req-mark">*</span><span class="unit-tag">(预后营养指数)</span></label>
-                <input type="number" id="in-pni" placeholder="例如：46.2（必填）" step="0.01" required>
+                <input type="number" id="in-pni" placeholder="例如：45.2（必填）" step="0.01" required>
                 <div class="field-err" id="err-pni">必填项：请输入有效数值</div>
                 <div class="field-extreme" id="ext-pni">数值提醒：PNI 通常位于 20–70 区间，请核对录入值。</div>
             </div>
 
             <div class="field" id="field-tcbi">
-                <label for="in-tcbi">TCBI<span class="req-mark">*</span><span class="unit-tag">(按建模口径输入)</span></label>
-                <input type="number" id="in-tcbi" placeholder="请按建模口径填写（必填）" step="0.0001" required>
+                <label for="in-tcbi">TCBI<span class="req-mark">*</span><span class="unit-tag">(TG×TC/BMI，血脂 mmol/L)</span></label>
+                <input type="number" id="in-tcbi" placeholder="例如：0.25（必填）" step="0.0001" required>
                 <div class="field-err" id="err-tcbi">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-tcbi">数值提醒：当前 TCBI 绝对值较大，请确认与模型训练时的转换口径一致。</div>
+                <div class="field-extreme" id="ext-tcbi">数值提醒：建模口径下 TCBI 通常小于 2.0，请勿填入 mg/dL 原始大数。</div>
             </div>
 
             <div class="field" id="field-plr">
                 <label for="in-plr">PLR<span class="req-mark">*</span><span class="unit-tag">(血小板/淋巴细胞比值)</span></label>
-                <input type="number" id="in-plr" placeholder="例如：150.0（必填）" step="0.1" required>
+                <input type="number" id="in-plr" placeholder="例如：180.0（必填）" step="0.1" required>
                 <div class="field-err" id="err-plr">必填项：请输入有效数值</div>
                 <div class="field-extreme" id="ext-plr">数值提醒：PLR 常规大于 0 且多低于 1000，请核对录入值。</div>
             </div>
 
             <div class="field" id="field-sii">
                 <label for="in-sii">SII<span class="req-mark">*</span><span class="unit-tag">(全身免疫炎症指数)</span></label>
-                <input type="number" id="in-sii" placeholder="例如：600.0（必填）" step="0.1" required>
+                <input type="number" id="in-sii" placeholder="例如：850.0（必填）" step="0.1" required>
                 <div class="field-err" id="err-sii">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-sii">数值提醒：SII 大于 5000 或小于 0，请核对单位及计算口径。</div>
+                <div class="field-extreme" id="ext-sii">数值提醒：SII 大于 6000 或小于 0，请核对单位及计算口径。</div>
             </div>
 
             <div class="field" id="field-age">
@@ -617,13 +732,18 @@
         </div>
 
         <div class="input-foot-note">
-            请确保各项指标采用与模型训练阶段完全一致的计算公式、单位及转换口径（如是否经过标准化或对数转换）。极端数值仅触发核对提醒，不阻断计算。
+            请确保各项指标采用与模型训练阶段一致的单位及口径（特别是 TCBI 按 TG×TC/BMI、血脂单位 mmol/L 录入）。极端数值仅触发核对提醒，不阻断计算。
         </div>
 
         <div class="action-row">
-            <button type="button" class="btn btn-ghost" onclick="fillExample()">填入示例数据</button>
-            <button type="button" class="btn btn-ghost" onclick="clearAll()">清空重置</button>
-            <button type="button" class="btn btn-main" onclick="runEvaluation()">执行评估</button>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('low')">填入低风险示例</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('high')">填入高风险示例</button>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-ghost" onclick="clearAll()">清空重置</button>
+                <button type="button" class="btn btn-main" onclick="runEvaluation()">执行评估</button>
+            </div>
         </div>
     </div>
 
@@ -638,7 +758,7 @@
                 </div>
                 <div class="score-layers">
                     <div><strong>1. 最终风险得分：</strong><span id="out-score-line">0.0000</span></div>
-                    <div><strong>2. 分层界值：</strong>三分位数界值 T<sub>1</sub> = -0.3319（33.3%），T<sub>2</sub> = 0.3512（66.7%）</div>
+                    <div><strong>2. 三分位界值：</strong>T<sub>1</sub> = -0.3319（33.3%），T<sub>2</sub> = 0.3512（66.7%）</div>
                     <div><strong>3. 解释：</strong>得分越高代表模型估计的不良预后相对风险越高，仅作科研参考。</div>
                 </div>
             </div>
@@ -682,89 +802,56 @@
         <div class="divider"></div>
 
         <div class="chart-card">
-            <div class="mod-title">七项特征对风险总分的单项贡献分布（β<sub>i</sub> × X<sub>i</sub>）</div>
+            <div class="mod-title">七项特征对风险评分的贡献方向与幅度</div>
             <div class="svg-wrap" id="out-contrib-chart"></div>
             <p class="caption-note">
-                统计量说明：红色柱体（正值）表示该特征拉高风险总分，蓝色柱体（负值）表示该特征拉低风险总分；各项贡献与补偿常数之和等于最终 Risk Score。
+                说明：红色柱体（正值）表示该特征推高风险评分，蓝色柱体（负值）表示该特征降低风险评分。
             </p>
         </div>
 
         <div class="divider"></div>
 
-        <div class="mod-title">输入特征明细与单项贡献核对</div>
+        <div class="mod-title">输入特征明细与核对提示</div>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
                         <th>特征指标</th>
-                        <th>输入值 (X<sub>i</sub>)</th>
-                        <th>模型系数 (β<sub>i</sub>)</th>
-                        <th>单项贡献 (β<sub>i</sub> × X<sub>i</sub>)</th>
-                        <th>作用方向与核对提示</th>
+                        <th>指标全称</th>
+                        <th>输入值</th>
+                        <th>作用方向与常规核对提示</th>
                     </tr>
                 </thead>
                 <tbody id="out-input-rows"></tbody>
             </table>
         </div>
         <p class="caption-note">
-            注：方向标签反映该系数在公式中的正负号，常规范围提醒不改变模型最终计算值。
+            注：常规范围核对提示仅作录入校验参考，不改变模型最终评估结果。
         </p>
 
         <div class="bottom-collapses">
-            <details class="collapse-card" id="collapse-params">
-                <summary>模型参数与算法口径说明</summary>
-                <div class="collapse-body">
-                    <h4>一、风险评分计算公式</h4>
-                    <ul>
-                        <li><strong>七项模型特征</strong>：GNRI、CONUT、PNI、TCBI、PLR、SII、age。</li>
-                        <li><strong>线性风险评分公式</strong>：<br>
-                            Risk Score = -0.03616 × GNRI + 0.05444 × CONUT - 0.01768 × PNI - 1.34260 × TCBI + 0.00241 × PLR + 0.00032 × SII + 0.03763 × age（若配置中心化/截距补偿项，将自动叠加）。
-                        </li>
-                    </ul>
-
-                    <h4>二、三分位数风险分层标准</h4>
-                    <ul>
-                        <li><strong>低危组（0–33.3%）</strong>：Risk Score &lt; -0.3319</li>
-                        <li><strong>中危组（33.4%–66.6%）</strong>：-0.3319 ≤ Risk Score &lt; 0.3512</li>
-                        <li><strong>高危组（66.7%–100%）</strong>：Risk Score ≥ 0.3512</li>
-                    </ul>
-                    <pre class="mono-block" id="out-model-params"></pre>
-                </div>
-            </details>
-
             <details class="collapse-card" id="collapse-info">
                 <summary>模型信息与使用限制</summary>
                 <div class="collapse-body">
                     <ul>
                         <li><strong>适用人群</strong>：老年非小细胞肺癌（NSCLC）患者预后风险研究队列。</li>
-                        <li><strong>参数核对说明</strong>：本工具严格按配置的模型系数与三分位界值执行运算。若后续对 PNI 符号、TCBI 预处理口径或线性得分中心化常数有调整，可直接修改脚本顶部 <code>CONFIG</code> 参数块。</li>
-                        <li><strong>使用限制</strong>：本网页仅用于临床科研展示与学术交流，不能替代临床医师的诊疗判断、病理分期评估或个体化治疗决策。</li>
+                        <li><strong>分层口径</strong>：依据训练集风险评分的三分位数（33.3% 与 66.7% 分位点）划分为低危组、中危组与高危组。</li>
+                        <li><strong>使用限制</strong>：本工具仅用于临床科研展示与教学辅助评估，不能替代临床医师诊断、病理分期评估或个体化治疗决策。</li>
                     </ul>
                 </div>
-            </details>
-
-            <details class="collapse-card" id="collapse-trace">
-                <summary>查看计算详情（模型计算结果可追溯）</summary>
-                <div class="trace-content" id="out-trace-content"></div>
             </details>
         </div>
     </div>
 </div>
 
 <script>
-    // =========================================================================
-    // 核心参数配置区（后续如需修改标题、医院署名、系数符号、截距/中心化常数或界值，直接改这里）
-    // =========================================================================
     const CONFIG = {
         pageTitle: "老年非小细胞肺癌患者预后风险评估工具 V1.0",
-        // 若后续核对发现公式有截距项或中心化均值偏移（如减去 LP_mean），直接填入此处
         offset: 0,
-        // 三分位数风险分层界值
         cutoffs: {
-            t1: -0.3319, // 33.3% 分位数（低/中危界值）
-            t2:  0.3512  // 66.7% 分位数（中/高危界值）
+            t1: -0.3319,
+            t2:  0.3512
         },
-        // 七项特征系数（注：若后续核对 PNI 为正号，仅需将下方 pni 改为 0.01768）
         coef: {
             gnri:  -0.03616,
             conut:  0.05444,
@@ -779,42 +866,104 @@
     const VARS = ["gnri", "conut", "pni", "tcbi", "plr", "sii", "age"];
 
     const META = [
-        { key: "gnri",  label: "GNRI",  cnName: "老年营养风险指数",   isExt: (v) => v < 50 || v > 130,   extMsg: "超出常规范围 (50–130)" },
-        { key: "conut", label: "CONUT", cnName: "控制营养状态评分",   isExt: (v) => v < 0 || v > 12,     extMsg: "超出常规评分 (0–12)" },
-        { key: "pni",   label: "PNI",   cnName: "预后营养指数",       isExt: (v) => v < 20 || v > 70,    extMsg: "超出常规范围 (20–70)" },
-        { key: "tcbi",  label: "TCBI",  cnName: "甘油三酯-胆固醇-体重指数", isExt: (v) => Math.abs(v) > 20, extMsg: "绝对值较大，请核对建模量纲" },
-        { key: "plr",   label: "PLR",   cnName: "血小板/淋巴细胞比值", isExt: (v) => v <= 0 || v > 1000,  extMsg: "超出常规范围 (0–1000)" },
-        { key: "sii",   label: "SII",   cnName: "全身免疫炎症指数",   isExt: (v) => v <= 0 || v > 5000,  extMsg: "超出常规范围 (0–5000)" },
-        { key: "age",   label: "age",   cnName: "年龄（岁）",         isExt: (v) => v < 60 || v > 105,   extMsg: "超出常见老年范围 (60–105)" }
+        { key: "gnri",  label: "GNRI",  cnName: "老年营养风险指数",       isExt: (v) => v < 50 || v > 130,   extMsg: "超出常见区间 (50–130)" },
+        { key: "conut", label: "CONUT", cnName: "控制营养状态评分",       isExt: (v) => v < 0 || v > 12,     extMsg: "超出常规评分 (0–12)" },
+        { key: "pni",   label: "PNI",   cnName: "预后营养指数",           isExt: (v) => v < 20 || v > 70,    extMsg: "超出常见区间 (20–70)" },
+        { key: "tcbi",  label: "TCBI",  cnName: "血脂-体重指数 (TG×TC/BMI)", isExt: (v) => v <= 0 || v > 2,  extMsg: "超出常见建模区间 (0–2.0)" },
+        { key: "plr",   label: "PLR",   cnName: "血小板/淋巴细胞比值",     isExt: (v) => v <= 0 || v > 1000,  extMsg: "超出常见区间 (0–1000)" },
+        { key: "sii",   label: "SII",   cnName: "全身免疫炎症指数",       isExt: (v) => v <= 0 || v > 6000,  extMsg: "超出常见区间 (0–6000)" },
+        { key: "age",   label: "age",   cnName: "年龄（岁）",             isExt: (v) => v < 50 || v > 105,   extMsg: "超出常见年龄范围 (50–105)" }
     ];
+
+    const EXAMPLES = {
+        low: {
+            raw: { gender: "1", age: 71, height: 168, weight: 66.0, alb: 41.9, lym: 1.74, neu: 2.66, plt: 229, tg: 1.57, tc: 5.00 },
+            vars: { gnri: 104.07, conut: 0, pni: 50.60, tcbi: 0.3357, plr: 131.61, sii: 350.08, age: 71 }
+        },
+        high: {
+            raw: { gender: "1", age: 68, height: 173, weight: 70.0, alb: 28.0, lym: 1.26, neu: 16.08, plt: 368, tg: 1.29, tc: 4.32 },
+            vars: { gnri: 83.40, conut: 6, pni: 34.30, tcbi: 0.2383, plr: 292.06, sii: 4696.38, age: 68 }
+        }
+    };
 
     function initPage() {
         document.title = CONFIG.pageTitle;
         document.getElementById("page-title").textContent = CONFIG.pageTitle;
-        document.getElementById("out-model-params").textContent = JSON.stringify({
-            模型名称: "老年非小细胞肺癌七特征预后风险评分模型",
-            模型系数: CONFIG.coef,
-            常数补偿项_offset: CONFIG.offset,
-            三分位分层界值: {
-                "低危组 (0-33.3%)": `< ${CONFIG.cutoffs.t1}`,
-                "中危组 (33.4%-66.6%)": `[${CONFIG.cutoffs.t1}, ${CONFIG.cutoffs.t2})`,
-                "高危组 (66.7%-100%)": `>= ${CONFIG.cutoffs.t2}`
-            }
-        }, null, 2);
     }
 
-    function fillExample() {
-        const sample = {
-            gnri: 95.0,
-            conut: 3,
-            pni: 45.0,
-            tcbi: 0.20,
-            plr: 180.0,
-            sii: 750.0,
-            age: 72
-        };
+    function calcFromRawLabs() {
+        const statusEl = document.getElementById("helper-status");
+        const gender = Number(document.getElementById("raw-gender").value);
+        const age    = Number(document.getElementById("raw-age").value);
+        const hRaw   = Number(document.getElementById("raw-height").value);
+        const weight = Number(document.getElementById("raw-weight").value);
+        const alb    = Number(document.getElementById("raw-alb").value);
+        const lym    = Number(document.getElementById("raw-lym").value);
+        const neu    = Number(document.getElementById("raw-neu").value);
+        const plt    = Number(document.getElementById("raw-plt").value);
+        const tg     = Number(document.getElementById("raw-tg").value);
+        const tc     = Number(document.getElementById("raw-tc").value);
+
+        const nums = [age, hRaw, weight, alb, lym, neu, plt, tg, tc];
+        if (nums.some((x) => !Number.isFinite(x) || x <= 0)) {
+            statusEl.style.color = "var(--red-text)";
+            statusEl.textContent = "请完整填写所有原始化验指标（均需大于 0）。";
+            return;
+        }
+
+        // 自动兼容 cm（如 168）与 m（如 1.68）
+        const hCm = hRaw < 3 ? hRaw * 100 : hRaw;
+        const hM  = hCm / 100;
+        const bmi = weight / (hM * hM);
+
+        // Lorentz 理想体重与建模数据一致的 GNRI 口径
+        const wlo = gender === 1
+            ? (hCm - 100 - (hCm - 150) / 4)
+            : (hCm - 100 - (hCm - 150) / 2.5);
+        const weightRatio = Math.min(weight / wlo, 1.0);
+        const gnri = 1.487 * alb + 41.76 * weightRatio;
+
+        // CONUT 标准计分（TC mmol/L 转 mg/dL = ×38.67）
+        const sAlb = alb >= 35 ? 0 : (alb >= 30 ? 2 : (alb >= 25 ? 4 : 6));
+        const sLym = lym >= 1.6 ? 0 : (lym >= 1.2 ? 1 : (lym >= 0.8 ? 2 : 3));
+        const tcMg = tc * 38.67;
+        const sTc  = tcMg >= 180 ? 0 : (tcMg >= 140 ? 1 : (tcMg >= 100 ? 2 : 3));
+        const conut = sAlb + sLym + sTc;
+
+        const pni  = alb + 5 * lym;
+        const tcbi = (tg * tc) / bmi;
+        const plr  = plt / lym;
+        const sii  = (plt * neu) / lym;
+
+        document.getElementById("in-gnri").value  = gnri.toFixed(2);
+        document.getElementById("in-conut").value = conut;
+        document.getElementById("in-pni").value   = pni.toFixed(2);
+        document.getElementById("in-tcbi").value  = tcbi.toFixed(4);
+        document.getElementById("in-plr").value   = plr.toFixed(2);
+        document.getElementById("in-sii").value   = sii.toFixed(2);
+        document.getElementById("in-age").value   = age;
+
         VARS.forEach((k) => {
-            document.getElementById("in-" + k).value = sample[k];
+            document.getElementById("field-" + k).classList.remove("invalid");
+            document.getElementById("err-" + k).style.display = "none";
+            document.getElementById("ext-" + k).style.display = "none";
+        });
+
+        statusEl.style.color = "var(--green-text)";
+        statusEl.textContent = `换算完成（BMI = ${bmi.toFixed(2)} kg/m²），已自动填入下方七项指标，请点击“执行评估”。`;
+    }
+
+    function fillExample(type) {
+        const ex = EXAMPLES[type];
+        if (!ex) return;
+
+        Object.keys(ex.raw).forEach((rk) => {
+            const el = document.getElementById("raw-" + rk);
+            if (el) el.value = ex.raw[rk];
+        });
+
+        VARS.forEach((k) => {
+            document.getElementById("in-" + k).value = ex.vars[k];
             document.getElementById("field-" + k).classList.remove("invalid");
             document.getElementById("err-" + k).style.display = "none";
             document.getElementById("ext-" + k).style.display = "none";
@@ -828,8 +977,14 @@
             document.getElementById("err-" + k).style.display = "none";
             document.getElementById("ext-" + k).style.display = "none";
         });
+        ["age", "height", "weight", "alb", "lym", "neu", "plt", "tg", "tc"].forEach((rk) => {
+            const el = document.getElementById("raw-" + rk);
+            if (el) el.value = "";
+        });
+        const statusEl = document.getElementById("helper-status");
+        statusEl.style.color = "var(--text-sub)";
+        statusEl.textContent = "按建模数据口径自动换算（TCBI = TG×TC/BMI，血脂单位为 mmol/L）。";
         document.getElementById("result-section").style.display = "none";
-        document.getElementById("out-trace-content").innerHTML = "";
     }
 
     function computeModel(rawData) {
@@ -843,42 +998,36 @@
         });
 
         const { t1, t2 } = CONFIG.cutoffs;
-        let tierKey, tierName, tierBadge, badgeCls, cardCls, reasonText;
+        let tierName, tierBadge, badgeCls, cardCls, reasonText;
 
         if (linearSum < t1) {
-            tierKey = "low";
             tierName = "低危组";
             tierBadge = "低风险分层（0–33.3% 分位）";
             badgeCls = "badge-ok";
             cardCls = "tier-low";
-            reasonText = `当前 Risk Score（${linearSum.toFixed(4)}）低于低/中危界值 T1（${t1}），差值为 ${(linearSum - t1).toFixed(4)}，归入低危组。`;
+            reasonText = `当前 Risk Score（${linearSum.toFixed(4)}）低于低/中危界值 T1（${t1}），归入低危组。`;
         } else if (linearSum < t2) {
-            tierKey = "mid";
             tierName = "中危组";
             tierBadge = "中风险分层（33.4%–66.6% 分位）";
             badgeCls = "badge-warn";
             cardCls = "tier-mid";
             reasonText = `当前 Risk Score（${linearSum.toFixed(4)}）介于 T1（${t1}）与 T2（${t2}）之间，归入中危组。`;
         } else {
-            tierKey = "high";
             tierName = "高危组";
             tierBadge = "高风险分层（66.7%–100% 分位）";
             badgeCls = "badge-danger";
             cardCls = "tier-high";
-            reasonText = `当前 Risk Score（${linearSum.toFixed(4)}）大于等于中/高危界值 T2（${t2}），超出界值 +${(linearSum - t2).toFixed(4)}，归入高危组。`;
+            reasonText = `当前 Risk Score（${linearSum.toFixed(4)}）大于等于中/高危界值 T2（${t2}），归入高危组。`;
         }
 
-        // 将分数映射到三分位视觉条 [0%, 100%]，使 T1 精准位于 33.3%，T2 精准位于 66.7%
         const span = Math.max(t2 - t1, 0.2);
         const minAxis = t1 - span;
         const rawPct = ((linearSum - minAxis) / (3 * span)) * 100;
         const gaugePct = Math.max(2, Math.min(98, rawPct));
 
         return {
-            rawData,
             contributions,
             riskScore: linearSum,
-            tierKey,
             tierName,
             tierBadge,
             badgeCls,
@@ -919,12 +1068,12 @@
             const valLabelY = val >= 0
                 ? Math.max(15, y - 6)
                 : Math.min(height - padBottom - 4, y + scaledH + 13);
-            barsSvg += `<text x="${cx.toFixed(1)}" y="${valLabelY.toFixed(1)}" text-anchor="middle" font-size="11" fill="#1f2937" font-weight="600">${signPrefix}${val.toFixed(3)}</text>`;
+            barsSvg += `<text x="${cx.toFixed(1)}" y="${valLabelY.toFixed(1)}" text-anchor="middle" font-size="11" fill="#1f2937" font-weight="600">${signPrefix}${val.toFixed(2)}</text>`;
             barsSvg += `<text x="${cx.toFixed(1)}" y="${(height - 12).toFixed(1)}" text-anchor="middle" font-size="11" fill="#374151" font-weight="700">${m.label}</text>`;
         });
 
         document.getElementById("out-contrib-chart").innerHTML = `
-            <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="七项特征单项贡献柱状图">
+            <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="七项特征风险贡献柱状图">
                 <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1" />
                 <line x1="${padLeft}" y1="${zeroY.toFixed(1)}" x2="${width - padRight}" y2="${zeroY.toFixed(1)}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
                 <text x="${padLeft - 8}" y="${padTop + 6}" text-anchor="end" font-size="11" fill="#6b7280">+${bound.toFixed(1)}</text>
@@ -986,35 +1135,21 @@
         META.forEach((m) => {
             const val = rawData[m.key];
             const beta = CONFIG.coef[m.key];
-            const contrib = res.contributions[m.key];
             const dirBadge = beta >= 0
-                ? `<span class="tip-high">正向危险因素（系数为正）</span>`
-                : `<span class="tip-low">负向保护因素（系数为负）</span>`;
+                ? `<span class="tip-high">推高风险因素</span>`
+                : `<span class="tip-low">降低风险因素</span>`;
             const extBadge = m.isExt(val)
                 ? `<span class="tip-range">核对提醒：${m.extMsg}</span>`
-                : "";
+                : `<span class="tip-normal">数值处于常见区间</span>`;
 
             const tr = document.createElement("tr");
             tr.innerHTML =
-                `<td><strong>${m.label}</strong><br><span style="color:var(--text-muted);font-size:0.78rem;">${m.cnName}</span></td>` +
+                `<td><strong>${m.label}</strong></td>` +
+                `<td>${m.cnName}</td>` +
                 `<td>${val}</td>` +
-                `<td>${beta >= 0 ? "+" : ""}${beta.toFixed(5)}</td>` +
-                `<td><strong>${contrib >= 0 ? "+" : ""}${contrib.toFixed(5)}</strong></td>` +
                 `<td><div class="tip-stack">${dirBadge}${extBadge}</div></td>`;
             tbody.appendChild(tr);
         });
-
-        const rawDump = {};
-        const contribDump = {};
-        META.forEach((m) => {
-            rawDump[m.label] = rawData[m.key];
-            contribDump[`${m.label} (${CONFIG.coef[m.key]} × ${rawData[m.key]})`] = Number(res.contributions[m.key].toFixed(6));
-        });
-
-        document.getElementById("out-trace-content").innerHTML =
-            `<div><strong>1. 七项特征原始输入值</strong><pre class="mono-block">${JSON.stringify(rawDump, null, 2)}</pre></div>` +
-            `<div><strong>2. 各特征加权乘积（βᵢ × Xᵢ）</strong><pre class="mono-block">${JSON.stringify(contribDump, null, 2)}</pre></div>` +
-            `<div><strong>3. 最终 Risk Score 与三分位分层结果</strong><pre class="mono-block">常数补偿项 (offset) = ${CONFIG.offset.toFixed(6)}\n最终 Risk Score     = ${res.riskScore.toFixed(6)}\n三分位界值          = T1 (${CONFIG.cutoffs.t1}) / T2 (${CONFIG.cutoffs.t2})\n最终风险分层        = ${res.tierName}</pre></div>`;
     }
 
     initPage();
