@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>老年非小细胞肺癌患者预后风险评估工具 V1.0</title>
+    <title>Prognostic Risk Assessment Tool for Elderly NSCLC Patients V1.0</title>
     <style>
         :root {
             --primary: #1e3a5f;
@@ -35,7 +35,7 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background: var(--bg-page);
             color: var(--text-main);
             margin: 0;
@@ -121,7 +121,7 @@
             background: #fcfcfd;
         }
 
-        /* 原始化验单折叠换算面板 */
+        /* Collapsible Raw Lab Auto-Calculator */
         details.helper-box {
             margin-bottom: 16px;
             border: 1px solid #cbd5e1;
@@ -615,134 +615,134 @@
 <body>
 <div class="page-shell">
     <div class="hero-box">
-        <h1 id="page-title">老年非小细胞肺癌患者预后风险评估工具 V1.0</h1>
-        <div class="hero-sub">基于 GNRI、CONUT、PNI、TCBI、PLR、SII 与年龄七项特征的预后风险评分与三分位风险分层研究工具</div>
-        <span class="badge badge-info">临床科研工具 · 非临床诊断系统</span>
+        <h1 id="page-title">Prognostic Risk Assessment Tool for Elderly NSCLC Patients V1.0</h1>
+        <div class="hero-sub">A research tool for prognostic risk scoring and tertile-based risk stratification using seven clinical features: GNRI, CONUT, PNI, TCBI, PLR, SII, and age</div>
+        <span class="badge badge-info">Clinical Research Tool · Not for Clinical Diagnosis</span>
     </div>
 
     <div class="divider"></div>
 
     <div class="input-panel">
-        <div class="mod-title">七项模型特征输入</div>
+        <div class="mod-title">Input of Seven Model Features</div>
 
         <details class="helper-box" id="raw-helper">
-            <summary>没有现成的复合指数？点此展开“原始化验单自动换算器”（可选）</summary>
+            <summary>No pre-calculated composite indices? Click to expand "Raw Lab Auto-Calculator" (Optional)</summary>
             <div class="helper-inner">
                 <div class="helper-grid">
                     <div class="field">
-                        <label for="raw-gender">性别</label>
+                        <label for="raw-gender">Sex</label>
                         <select id="raw-gender">
-                            <option value="1">男</option>
-                            <option value="2">女</option>
+                            <option value="1">Male</option>
+                            <option value="2">Female</option>
                         </select>
                     </div>
                     <div class="field">
-                        <label for="raw-age">年龄<span class="unit-tag">(岁)</span></label>
-                        <input type="number" id="raw-age" placeholder="如 70" step="1">
+                        <label for="raw-age">Age<span class="unit-tag">(years)</span></label>
+                        <input type="number" id="raw-age" placeholder="e.g., 70" step="1">
                     </div>
                     <div class="field">
-                        <label for="raw-height">身高<span class="unit-tag">(cm 或 m)</span></label>
-                        <input type="number" id="raw-height" placeholder="如 168 或 1.68" step="0.01">
+                        <label for="raw-height">Height<span class="unit-tag">(cm or m)</span></label>
+                        <input type="number" id="raw-height" placeholder="e.g., 168 or 1.68" step="0.01">
                     </div>
                     <div class="field">
-                        <label for="raw-weight">体重<span class="unit-tag">(kg)</span></label>
-                        <input type="number" id="raw-weight" placeholder="如 66.0" step="0.1">
+                        <label for="raw-weight">Weight<span class="unit-tag">(kg)</span></label>
+                        <input type="number" id="raw-weight" placeholder="e.g., 66.0" step="0.1">
                     </div>
                     <div class="field">
-                        <label for="raw-alb">白蛋白 ALB<span class="unit-tag">(g/L)</span></label>
-                        <input type="number" id="raw-alb" placeholder="如 38.0" step="0.1">
+                        <label for="raw-alb">Albumin (ALB)<span class="unit-tag">(g/L)</span></label>
+                        <input type="number" id="raw-alb" placeholder="e.g., 38.0" step="0.1">
                     </div>
                     <div class="field">
-                        <label for="raw-lym">淋巴细胞 LYM<span class="unit-tag">(×10⁹/L)</span></label>
-                        <input type="number" id="raw-lym" placeholder="如 1.50" step="0.01">
+                        <label for="raw-lym">Lymphocytes (LYM)<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-lym" placeholder="e.g., 1.50" step="0.01">
                     </div>
                     <div class="field">
-                        <label for="raw-neu">中性粒细胞 NEU<span class="unit-tag">(×10⁹/L)</span></label>
-                        <input type="number" id="raw-neu" placeholder="如 5.20" step="0.01">
+                        <label for="raw-neu">Neutrophils (NEU)<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-neu" placeholder="e.g., 5.20" step="0.01">
                     </div>
                     <div class="field">
-                        <label for="raw-plt">血小板 PLT<span class="unit-tag">(×10⁹/L)</span></label>
-                        <input type="number" id="raw-plt" placeholder="如 260" step="1">
+                        <label for="raw-plt">Platelets (PLT)<span class="unit-tag">(×10⁹/L)</span></label>
+                        <input type="number" id="raw-plt" placeholder="e.g., 260" step="1">
                     </div>
                     <div class="field">
-                        <label for="raw-tg">甘油三酯 TG<span class="unit-tag">(mmol/L)</span></label>
-                        <input type="number" id="raw-tg" placeholder="如 1.20" step="0.01">
+                        <label for="raw-tg">Triglycerides (TG)<span class="unit-tag">(mmol/L)</span></label>
+                        <input type="number" id="raw-tg" placeholder="e.g., 1.20" step="0.01">
                     </div>
                     <div class="field">
-                        <label for="raw-tc">总胆固醇 TC<span class="unit-tag">(mmol/L)</span></label>
-                        <input type="number" id="raw-tc" placeholder="如 4.30" step="0.01">
+                        <label for="raw-tc">Total Cholesterol (TC)<span class="unit-tag">(mmol/L)</span></label>
+                        <input type="number" id="raw-tc" placeholder="e.g., 4.30" step="0.01">
                     </div>
                 </div>
                 <div class="helper-actions">
-                    <span class="helper-msg" id="helper-status">按建模数据口径自动换算（TCBI = TG×TC/BMI，血脂单位为 mmol/L）。</span>
-                    <button type="button" class="btn btn-sm btn-accent" onclick="calcFromRawLabs()">一键换算并填入下方</button>
+                    <span class="helper-msg" id="helper-status">Automatically calculated using the modeling definition (TCBI = TG × TC / BMI, lipids in mmol/L).</span>
+                    <button type="button" class="btn btn-sm btn-accent" onclick="calcFromRawLabs()">Calculate &amp; Fill Below</button>
                 </div>
             </div>
         </details>
 
         <div class="input-grid">
             <div class="field" id="field-gnri">
-                <label for="in-gnri">GNRI<span class="req-mark">*</span><span class="unit-tag">(老年营养风险指数)</span></label>
-                <input type="number" id="in-gnri" placeholder="例如：98.5（必填）" step="0.01" required>
-                <div class="field-err" id="err-gnri">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-gnri">数值提醒：GNRI 通常位于 50–130 区间，请核对录入值。</div>
+                <label for="in-gnri">GNRI<span class="req-mark">*</span><span class="unit-tag">(Geriatric Nutritional Risk Index)</span></label>
+                <input type="number" id="in-gnri" placeholder="e.g., 98.5 (Required)" step="0.01" required>
+                <div class="field-err" id="err-gnri">Required: Please enter a valid number</div>
+                <div class="field-extreme" id="ext-gnri">Range notice: GNRI is typically between 50 and 130; please verify the input.</div>
             </div>
 
             <div class="field" id="field-conut">
-                <label for="in-conut">CONUT<span class="req-mark">*</span><span class="unit-tag">(控制营养状态评分，0–12分)</span></label>
-                <input type="number" id="in-conut" placeholder="例如：2（必填）" step="1" required>
-                <div class="field-err" id="err-conut">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-conut">数值提醒：CONUT 常规评分为 0–12 分，请核对录入值。</div>
+                <label for="in-conut">CONUT<span class="req-mark">*</span><span class="unit-tag">(Controlling Nutritional Status, 0–12)</span></label>
+                <input type="number" id="in-conut" placeholder="e.g., 2 (Required)" step="1" required>
+                <div class="field-err" id="err-conut">Required: Please enter a valid number</div>
+                <div class="field-extreme" id="ext-conut">Range notice: Standard CONUT scores range from 0 to 12; please verify the input.</div>
             </div>
 
             <div class="field" id="field-pni">
-                <label for="in-pni">PNI<span class="req-mark">*</span><span class="unit-tag">(预后营养指数)</span></label>
-                <input type="number" id="in-pni" placeholder="例如：45.2（必填）" step="0.01" required>
-                <div class="field-err" id="err-pni">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-pni">数值提醒：PNI 通常位于 20–70 区间，请核对录入值。</div>
+                <label for="in-pni">PNI<span class="req-mark">*</span><span class="unit-tag">(Prognostic Nutritional Index)</span></label>
+                <input type="number" id="in-pni" placeholder="e.g., 45.2 (Required)" step="0.01" required>
+                <div class="field-err" id="err-pni">Required: Please enter a valid number</div>
+                <div class="field-extreme" id="ext-pni">Range notice: PNI is typically between 20 and 70; please verify the input.</div>
             </div>
 
             <div class="field" id="field-tcbi">
-                <label for="in-tcbi">TCBI<span class="req-mark">*</span><span class="unit-tag">(TG×TC/BMI，血脂 mmol/L)</span></label>
-                <input type="number" id="in-tcbi" placeholder="例如：0.25（必填）" step="0.0001" required>
-                <div class="field-err" id="err-tcbi">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-tcbi">数值提醒：建模口径下 TCBI 通常小于 2.0，请勿填入 mg/dL 原始大数。</div>
+                <label for="in-tcbi">TCBI<span class="req-mark">*</span><span class="unit-tag">(TG × TC / BMI, lipids in mmol/L)</span></label>
+                <input type="number" id="in-tcbi" placeholder="e.g., 0.25 (Required)" step="0.0001" required>
+                <div class="field-err" id="err-tcbi">Required: Please enter a valid number</div>
+                <div class="field-extreme" id="ext-tcbi">Range notice: Under the modeling definition, TCBI is typically &lt; 2.0; do not enter raw mg/dL values.</div>
             </div>
 
             <div class="field" id="field-plr">
-                <label for="in-plr">PLR<span class="req-mark">*</span><span class="unit-tag">(血小板/淋巴细胞比值)</span></label>
-                <input type="number" id="in-plr" placeholder="例如：180.0（必填）" step="0.1" required>
-                <div class="field-err" id="err-plr">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-plr">数值提醒：PLR 常规大于 0 且多低于 1000，请核对录入值。</div>
+                <label for="in-plr">PLR<span class="req-mark">*</span><span class="unit-tag">(Platelet-to-Lymphocyte Ratio)</span></label>
+                <input type="number" id="in-plr" placeholder="e.g., 180.0 (Required)" step="0.1" required>
+                <div class="field-err" id="err-plr">Required: Please enter a valid number</div>
+                <div class="field-extreme" id="ext-plr">Range notice: PLR is typically &gt; 0 and &lt; 1000; please verify the input.</div>
             </div>
 
             <div class="field" id="field-sii">
-                <label for="in-sii">SII<span class="req-mark">*</span><span class="unit-tag">(全身免疫炎症指数)</span></label>
-                <input type="number" id="in-sii" placeholder="例如：850.0（必填）" step="0.1" required>
-                <div class="field-err" id="err-sii">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-sii">数值提醒：SII 大于 6000 或小于 0，请核对单位及计算口径。</div>
+                <label for="in-sii">SII<span class="req-mark">*</span><span class="unit-tag">(Systemic Immune-Inflammation Index)</span></label>
+                <input type="number" id="in-sii" placeholder="e.g., 850.0 (Required)" step="0.1" required>
+                <div class="field-err" id="err-sii">Required: Please enter a valid number</div>
+                <div class="field-extreme" id="ext-sii">Range notice: SII is &gt; 6000 or &lt; 0; please verify units and calculation.</div>
             </div>
 
             <div class="field" id="field-age">
-                <label for="in-age">年龄 (age)<span class="req-mark">*</span><span class="unit-tag">(岁)</span></label>
-                <input type="number" id="in-age" placeholder="例如：70（必填）" step="1" required>
-                <div class="field-err" id="err-age">必填项：请输入有效数值</div>
-                <div class="field-extreme" id="ext-age">数值提醒：本模型面向老年人群，请核对年龄输入是否准确。</div>
+                <label for="in-age">Age<span class="req-mark">*</span><span class="unit-tag">(years)</span></label>
+                <input type="number" id="in-age" placeholder="e.g., 70 (Required)" step="1" required>
+                <div class="field-err" id="err-age">Required: Please enter a valid number</div>
+                <div class="field-extreme" id="ext-age">Range notice: This model targets elderly patients; please verify the entered age.</div>
             </div>
         </div>
 
         <div class="input-foot-note">
-            请确保各项指标采用与模型训练阶段一致的单位及口径（特别是 TCBI 按 TG×TC/BMI、血脂单位 mmol/L 录入）。极端数值仅触发核对提醒，不阻断计算。
+            Please ensure all features match the units and definitions used during model training (specifically, TCBI = TG × TC / BMI with lipids in mmol/L). Extreme values trigger verification notices only and do not block calculation.
         </div>
 
         <div class="action-row">
             <div class="btn-group">
-                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('low')">填入低风险示例</button>
-                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('high')">填入高风险示例</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('low')">Load Low-Risk Example</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="fillExample('high')">Load High-Risk Example</button>
             </div>
             <div class="btn-group">
-                <button type="button" class="btn btn-ghost" onclick="clearAll()">清空重置</button>
-                <button type="button" class="btn btn-main" onclick="runEvaluation()">执行评估</button>
+                <button type="button" class="btn btn-ghost" onclick="clearAll()">Clear / Reset</button>
+                <button type="button" class="btn btn-main" onclick="runEvaluation()">Run Assessment</button>
             </div>
         </div>
     </div>
@@ -753,25 +753,25 @@
         <div class="core-two-col">
             <div class="score-card">
                 <div>
-                    <div class="score-top-label">综合预后风险评分（Risk Score）</div>
+                    <div class="score-top-label">Composite Prognostic Risk Score</div>
                     <div class="score-num" id="out-score">0.0000</div>
                 </div>
                 <div class="score-layers">
-                    <div><strong>1. 最终风险得分：</strong><span id="out-score-line">0.0000</span></div>
-                    <div><strong>2. 三分位界值：</strong>T<sub>1</sub> = -0.3319（33.3%），T<sub>2</sub> = 0.3512（66.7%）</div>
-                    <div><strong>3. 解释：</strong>得分越高代表模型估计的不良预后相对风险越高，仅作科研参考。</div>
+                    <div><strong>1. Final Risk Score:</strong> <span id="out-score-line">0.0000</span></div>
+                    <div><strong>2. Tertile Cutoffs:</strong> T<sub>1</sub> = -0.3319 (33.3%), T<sub>2</sub> = 0.3512 (66.7%)</div>
+                    <div><strong>3. Interpretation:</strong> Higher scores indicate higher model-estimated relative risk of adverse prognosis (for research use only).</div>
                 </div>
             </div>
 
             <div class="risk-card tier-mid" id="risk-card-box">
                 <div>
                     <div class="risk-head">
-                        <span class="risk-name" id="out-risk-title">当前分层：中危组</span>
-                        <span class="badge badge-warn" id="out-risk-badge">33.4%–66.6% 分位</span>
+                        <span class="risk-name" id="out-risk-title">Current Stratum: Intermediate Risk</span>
+                        <span class="badge badge-warn" id="out-risk-badge">33.4%–66.6% Percentile</span>
                     </div>
 
                     <div class="gauge-wrap">
-                        <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-sub);">当前得分在三分位风险区间中的相对位置</div>
+                        <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-sub);">Relative Position Across Tertile Risk Intervals</div>
                         <div class="gauge-bar">
                             <div class="gauge-seg gauge-seg-low"></div>
                             <div class="gauge-seg gauge-seg-mid"></div>
@@ -779,22 +779,22 @@
                             <div class="gauge-pin" id="out-gauge-pin" style="left: 50%;"></div>
                         </div>
                         <div class="gauge-labels">
-                            <span>低危区</span>
+                            <span>Low Risk</span>
                             <span>T<sub>1</sub> = -0.3319</span>
                             <span>T<sub>2</sub> = 0.3512</span>
-                            <span>高危区</span>
+                            <span>High Risk</span>
                         </div>
                     </div>
 
                     <div class="risk-details">
                         <div class="dist-box" id="out-risk-compare"></div>
                         <div id="out-risk-rule">
-                            <strong>三分位分层规则：</strong>Risk Score &lt; -0.3319 为低危组（0–33.3%）；-0.3319 ≤ Risk Score &lt; 0.3512 为中危组（33.4%–66.6%）；Risk Score ≥ 0.3512 为高危组（66.7%–100%）。
+                            <strong>Tertile Stratification Rules:</strong> Risk Score &lt; -0.3319 indicates Low Risk (0–33.3%); -0.3319 ≤ Risk Score &lt; 0.3512 indicates Intermediate Risk (33.4%–66.6%); Risk Score ≥ 0.3512 indicates High Risk (66.7%–100%).
                         </div>
                     </div>
                 </div>
                 <p class="caption-note" style="color: var(--text-sub); margin-top: 10px;">
-                    风险分层基于训练集风险评分的三分位数划定，不等同于临床分期或独立治疗决策依据。
+                    Risk stratification is defined by training-cohort risk score tertiles and does not equate to clinical staging or standalone treatment guidance.
                 </p>
             </div>
         </div>
@@ -802,41 +802,41 @@
         <div class="divider"></div>
 
         <div class="chart-card">
-            <div class="mod-title">七项特征对风险评分的贡献方向与幅度</div>
+            <div class="mod-title">Direction and Magnitude of Feature Contributions to Risk Score</div>
             <div class="svg-wrap" id="out-contrib-chart"></div>
             <p class="caption-note">
-                说明：红色柱体（正值）表示该特征推高风险评分，蓝色柱体（负值）表示该特征降低风险评分。
+                Note: Red bars (positive values) indicate features that increase the risk score; blue bars (negative values) indicate features that decrease the risk score.
             </p>
         </div>
 
         <div class="divider"></div>
 
-        <div class="mod-title">输入特征明细与核对提示</div>
+        <div class="mod-title">Input Feature Summary &amp; Verification Notices</div>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>特征指标</th>
-                        <th>指标全称</th>
-                        <th>输入值</th>
-                        <th>作用方向与常规核对提示</th>
+                        <th>Feature</th>
+                        <th>Full Name</th>
+                        <th>Input Value</th>
+                        <th>Effect Direction &amp; Verification Notice</th>
                     </tr>
                 </thead>
                 <tbody id="out-input-rows"></tbody>
             </table>
         </div>
         <p class="caption-note">
-            注：常规范围核对提示仅作录入校验参考，不改变模型最终评估结果。
+            Note: Typical range notices serve only as input verification reminders and do not alter the final model output.
         </p>
 
         <div class="bottom-collapses">
             <details class="collapse-card" id="collapse-info">
-                <summary>模型信息与使用限制</summary>
+                <summary>Model Information &amp; Limitations</summary>
                 <div class="collapse-body">
                     <ul>
-                        <li><strong>适用人群</strong>：老年非小细胞肺癌（NSCLC）患者预后风险研究队列。</li>
-                        <li><strong>分层口径</strong>：依据训练集风险评分的三分位数（33.3% 与 66.7% 分位点）划分为低危组、中危组与高危组。</li>
-                        <li><strong>使用限制</strong>：本工具仅用于临床科研展示与教学辅助评估，不能替代临床医师诊断、病理分期评估或个体化治疗决策。</li>
+                        <li><strong>Target Population:</strong> Elderly patients with non-small cell lung cancer (NSCLC) in a prognostic research cohort.</li>
+                        <li><strong>Stratification Criteria:</strong> Patients are categorized into Low-, Intermediate-, and High-Risk groups based on training-cohort risk score tertiles (33.3rd and 66.7th percentiles).</li>
+                        <li><strong>Limitations:</strong> This tool is intended solely for clinical research presentation and academic reference. It must not replace clinical diagnosis, pathological staging, or individualized physician decision-making.</li>
                     </ul>
                 </div>
             </details>
@@ -846,7 +846,7 @@
 
 <script>
     const CONFIG = {
-        pageTitle: "老年非小细胞肺癌患者预后风险评估工具 V1.0",
+        pageTitle: "Prognostic Risk Assessment Tool for Elderly NSCLC Patients V1.0",
         offset: 0,
         cutoffs: {
             t1: -0.3319,
@@ -866,13 +866,13 @@
     const VARS = ["gnri", "conut", "pni", "tcbi", "plr", "sii", "age"];
 
     const META = [
-        { key: "gnri",  label: "GNRI",  cnName: "老年营养风险指数",       isExt: (v) => v < 50 || v > 130,   extMsg: "超出常见区间 (50–130)" },
-        { key: "conut", label: "CONUT", cnName: "控制营养状态评分",       isExt: (v) => v < 0 || v > 12,     extMsg: "超出常规评分 (0–12)" },
-        { key: "pni",   label: "PNI",   cnName: "预后营养指数",           isExt: (v) => v < 20 || v > 70,    extMsg: "超出常见区间 (20–70)" },
-        { key: "tcbi",  label: "TCBI",  cnName: "血脂-体重指数 (TG×TC/BMI)", isExt: (v) => v <= 0 || v > 2,  extMsg: "超出常见建模区间 (0–2.0)" },
-        { key: "plr",   label: "PLR",   cnName: "血小板/淋巴细胞比值",     isExt: (v) => v <= 0 || v > 1000,  extMsg: "超出常见区间 (0–1000)" },
-        { key: "sii",   label: "SII",   cnName: "全身免疫炎症指数",       isExt: (v) => v <= 0 || v > 6000,  extMsg: "超出常见区间 (0–6000)" },
-        { key: "age",   label: "age",   cnName: "年龄（岁）",             isExt: (v) => v < 50 || v > 105,   extMsg: "超出常见年龄范围 (50–105)" }
+        { key: "gnri",  label: "GNRI",  enName: "Geriatric Nutritional Risk Index",             isExt: (v) => v < 50 || v > 130,   extMsg: "Outside typical range (50–130)" },
+        { key: "conut", label: "CONUT", enName: "Controlling Nutritional Status Score",         isExt: (v) => v < 0 || v > 12,     extMsg: "Outside standard score (0–12)" },
+        { key: "pni",   label: "PNI",   enName: "Prognostic Nutritional Index",                 isExt: (v) => v < 20 || v > 70,    extMsg: "Outside typical range (20–70)" },
+        { key: "tcbi",  label: "TCBI",  enName: "Triglyceride-Cholesterol-BMI Index (TG×TC/BMI)", isExt: (v) => v <= 0 || v > 2,   extMsg: "Outside typical modeling range (0–2.0)" },
+        { key: "plr",   label: "PLR",   enName: "Platelet-to-Lymphocyte Ratio",                 isExt: (v) => v <= 0 || v > 1000,  extMsg: "Outside typical range (0–1000)" },
+        { key: "sii",   label: "SII",   enName: "Systemic Immune-Inflammation Index",           isExt: (v) => v <= 0 || v > 6000,  extMsg: "Outside typical range (0–6000)" },
+        { key: "age",   label: "Age",   enName: "Age (years)",                                  isExt: (v) => v < 50 || v > 105,   extMsg: "Outside typical age range (50–105)" }
     ];
 
     const EXAMPLES = {
@@ -907,23 +907,23 @@
         const nums = [age, hRaw, weight, alb, lym, neu, plt, tg, tc];
         if (nums.some((x) => !Number.isFinite(x) || x <= 0)) {
             statusEl.style.color = "var(--red-text)";
-            statusEl.textContent = "请完整填写所有原始化验指标（均需大于 0）。";
+            statusEl.textContent = "Please complete all raw lab inputs (all values must be greater than 0).";
             return;
         }
 
-        // 自动兼容 cm（如 168）与 m（如 1.68）
+        // Automatically handle height in cm (e.g., 168) or m (e.g., 1.68)
         const hCm = hRaw < 3 ? hRaw * 100 : hRaw;
         const hM  = hCm / 100;
         const bmi = weight / (hM * hM);
 
-        // Lorentz 理想体重与建模数据一致的 GNRI 口径
+        // Lorentz ideal body weight and modeling-consistent GNRI formula
         const wlo = gender === 1
             ? (hCm - 100 - (hCm - 150) / 4)
             : (hCm - 100 - (hCm - 150) / 2.5);
         const weightRatio = Math.min(weight / wlo, 1.0);
         const gnri = 1.487 * alb + 41.76 * weightRatio;
 
-        // CONUT 标准计分（TC mmol/L 转 mg/dL = ×38.67）
+        // Standard CONUT scoring (TC converted from mmol/L to mg/dL via ×38.67)
         const sAlb = alb >= 35 ? 0 : (alb >= 30 ? 2 : (alb >= 25 ? 4 : 6));
         const sLym = lym >= 1.6 ? 0 : (lym >= 1.2 ? 1 : (lym >= 0.8 ? 2 : 3));
         const tcMg = tc * 38.67;
@@ -950,7 +950,7 @@
         });
 
         statusEl.style.color = "var(--green-text)";
-        statusEl.textContent = `换算完成（BMI = ${bmi.toFixed(2)} kg/m²），已自动填入下方七项指标，请点击“执行评估”。`;
+        statusEl.textContent = `Calculation complete (BMI = ${bmi.toFixed(2)} kg/m²). All seven features have been populated below—click "Run Assessment".`;
     }
 
     function fillExample(type) {
@@ -983,7 +983,7 @@
         });
         const statusEl = document.getElementById("helper-status");
         statusEl.style.color = "var(--text-sub)";
-        statusEl.textContent = "按建模数据口径自动换算（TCBI = TG×TC/BMI，血脂单位为 mmol/L）。";
+        statusEl.textContent = "Automatically calculated using the modeling definition (TCBI = TG × TC / BMI, lipids in mmol/L).";
         document.getElementById("result-section").style.display = "none";
     }
 
@@ -1001,23 +1001,23 @@
         let tierName, tierBadge, badgeCls, cardCls, reasonText;
 
         if (linearSum < t1) {
-            tierName = "低危组";
-            tierBadge = "低风险分层（0–33.3% 分位）";
+            tierName = "Low Risk";
+            tierBadge = "Low-Risk Stratum (0–33.3%)";
             badgeCls = "badge-ok";
             cardCls = "tier-low";
-            reasonText = `当前 Risk Score（${linearSum.toFixed(4)}）低于低/中危界值 T1（${t1}），归入低危组。`;
+            reasonText = `Current Risk Score (${linearSum.toFixed(4)}) is below the Low/Intermediate cutoff T1 (${t1}), assigned to the Low-Risk group.`;
         } else if (linearSum < t2) {
-            tierName = "中危组";
-            tierBadge = "中风险分层（33.4%–66.6% 分位）";
+            tierName = "Intermediate Risk";
+            tierBadge = "Intermediate-Risk Stratum (33.4%–66.6%)";
             badgeCls = "badge-warn";
             cardCls = "tier-mid";
-            reasonText = `当前 Risk Score（${linearSum.toFixed(4)}）介于 T1（${t1}）与 T2（${t2}）之间，归入中危组。`;
+            reasonText = `Current Risk Score (${linearSum.toFixed(4)}) lies between T1 (${t1}) and T2 (${t2}), assigned to the Intermediate-Risk group.`;
         } else {
-            tierName = "高危组";
-            tierBadge = "高风险分层（66.7%–100% 分位）";
+            tierName = "High Risk";
+            tierBadge = "High-Risk Stratum (66.7%–100%)";
             badgeCls = "badge-danger";
             cardCls = "tier-high";
-            reasonText = `当前 Risk Score（${linearSum.toFixed(4)}）大于等于中/高危界值 T2（${t2}），归入高危组。`;
+            reasonText = `Current Risk Score (${linearSum.toFixed(4)}) is greater than or equal to the Intermediate/High cutoff T2 (${t2}), assigned to the High-Risk group.`;
         }
 
         const span = Math.max(t2 - t1, 0.2);
@@ -1073,7 +1073,7 @@
         });
 
         document.getElementById("out-contrib-chart").innerHTML = `
-            <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="七项特征风险贡献柱状图">
+            <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="Bar chart of feature contributions to risk score">
                 <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1" />
                 <line x1="${padLeft}" y1="${zeroY.toFixed(1)}" x2="${width - padRight}" y2="${zeroY.toFixed(1)}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
                 <text x="${padLeft - 8}" y="${padTop + 6}" text-anchor="end" font-size="11" fill="#6b7280">+${bound.toFixed(1)}</text>
@@ -1119,14 +1119,14 @@
         const riskCard = document.getElementById("risk-card-box");
         riskCard.className = "risk-card " + res.cardCls;
 
-        document.getElementById("out-risk-title").textContent = "当前分层：" + res.tierName;
+        document.getElementById("out-risk-title").textContent = "Current Stratum: " + res.tierName;
         const badgeEl = document.getElementById("out-risk-badge");
         badgeEl.textContent = res.tierBadge;
         badgeEl.className = "badge " + res.badgeCls;
 
         document.getElementById("out-gauge-pin").style.left = res.gaugePct.toFixed(1) + "%";
         document.getElementById("out-risk-compare").innerHTML =
-            `<strong>判定依据：</strong>${res.reasonText}`;
+            `<strong>Classification Basis:</strong> ${res.reasonText}`;
 
         renderContribChart(res.contributions);
 
@@ -1136,16 +1136,16 @@
             const val = rawData[m.key];
             const beta = CONFIG.coef[m.key];
             const dirBadge = beta >= 0
-                ? `<span class="tip-high">推高风险因素</span>`
-                : `<span class="tip-low">降低风险因素</span>`;
+                ? `<span class="tip-high">Risk-increasing factor</span>`
+                : `<span class="tip-low">Risk-reducing factor</span>`;
             const extBadge = m.isExt(val)
-                ? `<span class="tip-range">核对提醒：${m.extMsg}</span>`
-                : `<span class="tip-normal">数值处于常见区间</span>`;
+                ? `<span class="tip-range">Verification notice: ${m.extMsg}</span>`
+                : `<span class="tip-normal">Within typical range</span>`;
 
             const tr = document.createElement("tr");
             tr.innerHTML =
                 `<td><strong>${m.label}</strong></td>` +
-                `<td>${m.cnName}</td>` +
+                `<td>${m.enName}</td>` +
                 `<td>${val}</td>` +
                 `<td><div class="tip-stack">${dirBadge}${extBadge}</div></td>`;
             tbody.appendChild(tr);
